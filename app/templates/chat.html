@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="chat-layout">
+    <div class="chat-window rag-chat">
+        <div class="chat-stream" data-chat-stream>
+            <div class="assistant-message">
+                <div class="message-avatar">AI</div>
+                <div class="message-bubble">
+                    <strong>Knowledge assistant</strong>
+                    <p>Ask a question about your processed documents. I will answer with source citations from the knowledge base.</p>
+                </div>
+            </div>
+        </div>
+
+        <form class="message-composer" data-chat-form>
+            <input type="text" name="question" placeholder="Ask about your knowledge base..." autocomplete="off" maxlength="2000" required>
+            <button type="submit" data-chat-submit>Send</button>
+        </form>
+    </div>
+
+    <aside class="context-panel citations-panel">
+        <p class="eyebrow">Semantic search</p>
+        <form class="side-search-form" data-search-form>
+            <input type="text" name="query" placeholder="Search processed knowledge..." required maxlength="2000">
+            <button class="primary-button" type="submit">Search</button>
+        </form>
+        <div class="citation-list" data-search-results>
+            <p class="muted-copy">Search results will appear here.</p>
+        </div>
+
+        <p class="eyebrow">Sources</p>
+        <h3>Grounded citations</h3>
+        <div class="citation-list" data-citation-list>
+            <p class="muted-copy">Citations will appear after an answer is generated.</p>
+        </div>
+
+        <div class="recent-list">
+            <p class="eyebrow">Recent</p>
+            {% if recent_conversations %}
+                {% for conversation in recent_conversations %}
+                <article class="recent-item">
+                    <strong>{{ conversation.question }}</strong>
+                    <span>{{ conversation.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+                </article>
+                {% endfor %}
+            {% else %}
+                <p class="muted-copy">No chats yet.</p>
+            {% endif %}
+        </div>
+    </aside>
+</section>
+{% endblock %}

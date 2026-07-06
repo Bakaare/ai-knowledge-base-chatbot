@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | {{ app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" data-sidebar>
+            <div class="brand">
+                <div class="brand-mark">AI</div>
+                <div>
+                    <p class="brand-title">Knowledge Base</p>
+                    <p class="brand-subtitle">Chatbot</p>
+                </div>
+            </div>
+
+            <nav class="nav-list" aria-label="Main navigation">
+                <a class="nav-link {% if active_page == 'dashboard' %}is-active{% endif %}" href="/">Dashboard</a>
+                <a class="nav-link {% if active_page == 'upload' %}is-active{% endif %}" href="/upload">Upload</a>
+                <a class="nav-link {% if active_page == 'documents' %}is-active{% endif %}" href="/documents">Documents</a>
+                <a class="nav-link {% if active_page == 'chat' %}is-active{% endif %}" href="/chat">Chat</a>
+                <a class="nav-link {% if active_page == 'history' %}is-active{% endif %}" href="/history">History</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Foundation mode
+            </div>
+        </aside>
+
+        <div class="main-panel">
+            <header class="topbar">
+                <button class="menu-button" type="button" data-menu-button aria-label="Toggle navigation">Menu</button>
+                <div>
+                    <p class="eyebrow">{{ app_name }}</p>
+                    <h1>{{ page_title }}</h1>
+                </div>
+                <div class="topbar-actions">
+                    <span class="environment-pill">Development</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <section class="flash-area" aria-live="polite">
+                    {% for message in messages | default([]) %}
+                    <div class="flash-message {{ message.category | default('info') }}">
+                        {{ message.text }}
+                    </div>
+                    {% endfor %}
+                </section>
+
+                {% block content %}{% endblock %}
+            </main>
+
+            <footer class="footer">
+                <span>{{ app_name }}</span>
+                <span>Phase 1 foundation v{{ app_version }}</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', path='/js/main.js') }}"></script>
+</body>
+</html>

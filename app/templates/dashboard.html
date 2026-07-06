@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-panel">
+    <div>
+        <p class="eyebrow">Workspace overview</p>
+        <h2>Build a searchable company knowledge base from trusted internal content.</h2>
+        <p class="hero-copy">This foundation is ready for document ingestion, retrieval, and chat workflows when those features are added.</p>
+    </div>
+    <div class="hero-metric">
+        <span class="metric-value">{{ stats[0].value if stats else "0" }}</span>
+        <span class="metric-label">Documents</span>
+    </div>
+</section>
+
+<section class="card-grid">
+    {% for stat in stats %}
+    <article class="stat-card">
+        <span class="card-label">{{ stat.label }}</span>
+        <strong>{{ stat.value }}</strong>
+        <p>{{ stat.description }}</p>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="empty-state">
+    <div class="empty-icon">KB</div>
+    <h3>Knowledge assistant is ready</h3>
+    <p>Documents, chunks, embeddings, semantic retrieval, chat, citations, and history are connected in one workflow.</p>
+</section>
+{% endblock %}

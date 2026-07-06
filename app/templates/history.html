@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Audit trail</p>
+            <h2>History</h2>
+        </div>
+        <span class="muted-badge">{{ conversations | length }} chats / {{ searches | length }} searches</span>
+    </div>
+
+    <div class="history-grid">
+        <div class="history-column">
+            <div class="section-header compact-header">
+                <h3>Conversations</h3>
+                <button class="danger-button" type="button" data-clear-chat-history>Delete history</button>
+            </div>
+            {% if conversations %}
+                {% for conversation in conversations %}
+                <article class="history-item">
+                    <strong>{{ conversation.question }}</strong>
+                    <p>{{ conversation.answer[:260] }}{% if conversation.answer | length > 260 %}...{% endif %}</p>
+                    <span>{{ conversation.created_at.strftime("%Y-%m-%d %H:%M") }} · {{ conversation.retrieved_chunks }} sources</span>
+                </article>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state compact">
+                <div class="empty-icon">AI</div>
+                <h3>No conversations yet</h3>
+                <p>Answered questions will appear here.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="history-column">
+            <div class="section-header compact-header">
+                <h3>Searches</h3>
+            </div>
+            {% if searches %}
+                {% for search in searches %}
+                <article class="history-item">
+                    <strong>{{ search.query }}</strong>
+                    <span>{{ search.created_at.strftime("%Y-%m-%d %H:%M") }} · {{ search.result_count }} results</span>
+                </article>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state compact">
+                <div class="empty-icon">SR</div>
+                <h3>No searches yet</h3>
+                <p>Semantic search activity will appear here.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="upload-message" data-history-message role="status"></div>
+</section>
+{% endblock %}

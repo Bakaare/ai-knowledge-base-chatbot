@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Knowledge sources</p>
+            <h2>Documents</h2>
+        </div>
+        <span class="muted-badge">{{ documents | length }} stored</span>
+    </div>
+
+    <div class="table-shell document-table">
+        {% if documents %}
+        <div class="table-row table-head document-row">
+            <span>Title</span>
+            <span>Size</span>
+            <span>Upload Date</span>
+            <span>Status</span>
+            <span>Actions</span>
+        </div>
+        {% for document in documents %}
+        <div class="table-row document-row" data-document-row="{{ document.id }}">
+            <span>
+                <strong>{{ document.title }}</strong>
+                <small>{{ document.original_filename }}</small>
+            </span>
+            <span>{{ format_file_size(document.file_size) }}</span>
+            <span>{{ document.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+            <span>
+                <span class="status-badge status-{{ document.processing_status }}">
+                    {{ document.processing_status }}
+                </span>
+            </span>
+            <span class="action-group">
+                <a class="ghost-button" href="/api/documents/{{ document.id }}" target="_blank" rel="noreferrer">View</a>
+                <button class="ghost-button" type="button" data-reprocess-document="{{ document.id }}">Reprocess</button>
+                <button class="danger-button" type="button" data-delete-document="{{ document.id }}">Delete</button>
+            </span>
+            {% if document.processing_error %}
+            <span class="document-error">{{ document.processing_error }}</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state compact">
+            <div class="empty-icon">DOC</div>
+            <h3>No documents yet</h3>
+            <p>Uploaded PDFs will appear here with size, status, date, and available actions.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="upload-message" data-documents-message role="status"></div>
+</section>
+{% endblock %}

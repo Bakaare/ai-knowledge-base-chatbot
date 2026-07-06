@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Content intake</p>
+            <h2>Upload PDF document</h2>
+        </div>
+        <span class="muted-badge">PDF only, max 25 MB</span>
+    </div>
+
+    <form class="upload-form" data-upload-form>
+        <label class="drop-zone" data-drop-zone>
+            <input type="file" name="file" accept="application/pdf,.pdf" data-file-input>
+            <span class="drop-icon">PDF</span>
+            <strong data-file-label>Drop a PDF here or choose a file</strong>
+            <span>Only valid PDF documents are accepted. Files are stored securely with unique names.</span>
+        </label>
+
+        <div class="upload-actions">
+            <button class="primary-button" type="submit" data-upload-button>
+                <span class="button-spinner" aria-hidden="true"></span>
+                Upload document
+            </button>
+            <span class="upload-hint">Metadata will be saved automatically after validation.</span>
+        </div>
+
+        <div class="progress-shell" aria-hidden="true" data-progress-shell>
+            <div class="progress-bar" data-progress-bar></div>
+        </div>
+
+        <div class="upload-message" data-upload-message role="status"></div>
+    </form>
+</section>
+{% endblock %}
